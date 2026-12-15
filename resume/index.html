@@ -426,10 +426,17 @@
     /* Header text per language */
     html[lang="en"] .i-pt, html[lang="pt-BR"] .i-en { display: none; }
 
+    .nowrap { white-space: nowrap; }
+
     /* Print styles */
     @page { size: A4; margin: 8mm 12mm 6mm; }
     @media print {
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      /* Leitura por ATS: fonte comum e nada posicionado, para o texto sair inteiro e na ordem */
+      body, .metric, .education-item__year { font-family: Arial, 'Liberation Sans', sans-serif; }
+      .container, .job, .job__list li { position: static; }
+      .highlights, .screen-only, .job::before, .job__list li::before { display: none; }
+      .header__name, .section-title, .skill-category__title { letter-spacing: 0; }
       body { background: white; color: #1a1a1a; font-size: 9.2pt; line-height: 1.34; }
       .bg-pattern, .lang-switch { display: none; }
       .locale.active { animation: none; }
@@ -444,28 +451,25 @@
       .section-title::after { background: #cfe9ee; }
       .summary { font-size: 9.6pt; line-height: 1.45; color: #222; }
       .summary strong, .job__list strong { color: #111; font-weight: 600; }
-      .highlights { grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
-      .highlight-card { padding: 5px 8px; border-radius: 8px; border-color: #e3e3e3; background: #f7fafb; }
-      .highlight-card__value { font-size: 13pt; background: none; -webkit-text-fill-color: #0e7490; color: #0e7490; }
-      .highlight-card__label { font-size: 7.6pt; color: #555; margin-top: 0; }
-      .job { margin-bottom: 9px; padding-left: 14px; break-inside: avoid; }
-      .job::before { top: 6px; width: 6px; height: 6px; box-shadow: none; background: #0e7490; }
+      .job { margin-bottom: 9px; padding-left: 0; break-inside: avoid; }
       .job::after { display: none; }
       .job__header { margin-bottom: 0; }
       .job__title { font-size: 10.4pt; color: #111; }
       .job__meta { font-size: 8.4pt; margin-bottom: 3px; color: #666; }
-      .job__list li { font-size: 9.1pt; margin-bottom: 1px; padding-left: 14px; color: #222; }
-      .metric { background: #e6f6f9; color: #0e7490; padding: 0 4px; font-size: 0.86em; }
+      .job__list { list-style: disc; padding-left: 14px; }
+      .job__list li { font-size: 9.1pt; margin-bottom: 1px; padding-left: 0; color: #222; }
+      .metric { display: inline; white-space: nowrap; background: none; color: #111; padding: 0; font-size: inherit; font-weight: 600; }
       .project { margin-bottom: 6px; break-inside: avoid; }
       .project__name { color: #111; }
       .project__stack, .project__link { font-size: 8.4pt; }
       .project__desc { font-size: 9.1pt; margin-top: 1px; color: #222; }
       .skills-grid { grid-template-columns: 1fr; gap: 2px; }
-      .skill-category { display: flex; gap: 8px; align-items: baseline; padding: 0; border: none; background: none; }
-      .skill-category__title { flex: 0 0 34mm; font-size: 7.8pt; margin-bottom: 0; color: #555; }
-      .skill-tags { display: block; font-size: 9.2pt; color: #222; }
+      .skill-category { display: block; padding: 0; border: none; background: none; }
+      .skill-category__title { display: inline; font-size: 9.2pt; text-transform: none; color: #111; }
+      .skill-category__title::after { content: ": "; }
+      .skill-tags { display: inline; font-size: 9.2pt; color: #222; }
       .skill-tag { display: inline; padding: 0; border: none; background: none; font-size: inherit; color: #222; }
-      .skill-tag--primary { background: none; color: #111; font-weight: 600; }
+      .skill-tag--primary { background: none; color: #222; font-weight: 400; }
       .skill-tag:not(:last-child)::after { content: " · "; color: #999; font-weight: 400; }
       .education-item { padding: 1px 0; border: none; }
       .education-item__title { color: #111; }
@@ -546,7 +550,7 @@
 
       <section>
         <h2 class="section-title">Professional Summary</h2>
-        <p class="summary"><strong>Back-end .NET developer</strong> with <strong>4+ years in payments</strong>, building integrations with <strong>Visa and Mastercard</strong> for reconciliation, clearing, disputes and chargebacks. Worked on the reconciliation POC that cut daily processing from 8–10h to 3–5h, and single-handedly migrated the disputes robot to the internal card-network API with <strong>530+ automated tests</strong>. I take code to production with <strong>Azure DevOps, Docker and AWS</strong>, and use AI in the development workflow with process and review.</p>
+        <p class="summary"><strong>Back-end .NET developer</strong> with <strong>4+ years in payments</strong>, building integrations with <strong>Visa and Mastercard</strong> for reconciliation, clearing, disputes and chargebacks. Worked on the reconciliation POC that cut daily processing from <span class="nowrap">8–10h</span> to <span class="nowrap">3–5h</span>, and single-handedly migrated the disputes robot to the internal card-network API with <strong>530+ automated tests</strong>. I take code to production with <strong>Azure DevOps, Docker and AWS</strong>, and use AI in the development workflow with process and review.</p>
       </section>
 
       <div class="highlights">
@@ -574,7 +578,7 @@
         <div class="job">
           <div class="job__header">
             <span class="job__title">Full Stack Developer (Mid-Level)</span>
-            <span class="job__company">@ B2 Pagamentos</span>
+            <span class="job__company"><span class="screen-only">@ </span>B2 Pagamentos</span>
           </div>
           <div class="job__meta">Mar 2025 – Present • Remote</div>
           <ul class="job__list">
@@ -589,7 +593,7 @@
         <div class="job">
           <div class="job__header">
             <span class="job__title">Full Stack Developer (Junior)</span>
-            <span class="job__company">@ B2 Pagamentos</span>
+            <span class="job__company"><span class="screen-only">@ </span>B2 Pagamentos</span>
           </div>
           <div class="job__meta">May 2024 – Mar 2025 • Belo Horizonte, Brazil</div>
           <ul class="job__list">
@@ -602,7 +606,7 @@
         <div class="job">
           <div class="job__header">
             <span class="job__title">Systems Analyst Trainee</span>
-            <span class="job__company">@ B2 Pagamentos</span>
+            <span class="job__company"><span class="screen-only">@ </span>B2 Pagamentos</span>
           </div>
           <div class="job__meta">Apr 2022 – May 2024 • Brazil</div>
           <ul class="job__list">
@@ -715,7 +719,7 @@
 
       <section>
         <h2 class="section-title">Resumo Profissional</h2>
-        <p class="summary"><strong>Desenvolvedor back-end .NET</strong> com <strong>4+ anos em meios de pagamento</strong>, construindo integrações com <strong>Visa e Mastercard</strong> para conciliação, clearing, disputas e chargeback. Atuei na POC de conciliação que reduziu o processamento diário de 8–10h para 3–5h e migrei sozinho o robô de disputas para a API de bandeira interna, com <strong>530+ testes automatizados</strong>. Levo o código até a produção com <strong>Azure DevOps, Docker e AWS</strong>, e uso IA no fluxo de desenvolvimento com processo e revisão.</p>
+        <p class="summary"><strong>Desenvolvedor back-end .NET</strong> com <strong>4+ anos em meios de pagamento</strong>, construindo integrações com <strong>Visa e Mastercard</strong> para conciliação, clearing, disputas e chargeback. Atuei na POC de conciliação que reduziu o processamento diário de <span class="nowrap">8–10h</span> para <span class="nowrap">3–5h</span> e migrei sozinho o robô de disputas para a API de bandeira interna, com <strong>530+ testes automatizados</strong>. Levo o código até a produção com <strong>Azure DevOps, Docker e AWS</strong>, e uso IA no fluxo de desenvolvimento com processo e revisão.</p>
       </section>
 
       <div class="highlights">
@@ -743,7 +747,7 @@
         <div class="job">
           <div class="job__header">
             <span class="job__title">Desenvolvedor Full Stack Pleno</span>
-            <span class="job__company">@ B2 Pagamentos</span>
+            <span class="job__company"><span class="screen-only">@ </span>B2 Pagamentos</span>
           </div>
           <div class="job__meta">Mar 2025 – Atual • Remoto</div>
           <ul class="job__list">
@@ -758,7 +762,7 @@
         <div class="job">
           <div class="job__header">
             <span class="job__title">Desenvolvedor Full Stack Júnior</span>
-            <span class="job__company">@ B2 Pagamentos</span>
+            <span class="job__company"><span class="screen-only">@ </span>B2 Pagamentos</span>
           </div>
           <div class="job__meta">Mai 2024 – Mar 2025 • Belo Horizonte, MG</div>
           <ul class="job__list">
@@ -771,7 +775,7 @@
         <div class="job">
           <div class="job__header">
             <span class="job__title">Analista de Sistemas Trainee</span>
-            <span class="job__company">@ B2 Pagamentos</span>
+            <span class="job__company"><span class="screen-only">@ </span>B2 Pagamentos</span>
           </div>
           <div class="job__meta">Abr 2022 – Mai 2024 • Brasil</div>
           <ul class="job__list">
@@ -895,6 +899,9 @@
       btnEN.setAttribute('aria-pressed', isEN);
       btnPT.setAttribute('aria-pressed', !isEN);
       document.documentElement.lang = isEN ? 'en' : 'pt-BR';
+      document.title = isEN
+        ? 'Gabriel Nunes Campos — Back-end .NET Developer'
+        : 'Gabriel Nunes Campos — Desenvolvedor Back-end .NET';
     }
 
     btnEN.addEventListener('click', () => setLang('en'));
